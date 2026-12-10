@@ -118,7 +118,8 @@ async function seal(text, password) {
   return [salt, iv, new Uint8Array(body)].map(toBase64).join('.');
 }
 
-async function open(box, password) {
+// Не называть «open»: это заслонит window.open, и окно входа Google не откроется.
+async function unseal(box, password) {
   const [salt, iv, body] = box.split('.').map(fromBase64);
   try {
     const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, await secretKey(password, salt), body);
@@ -158,7 +159,7 @@ on('put', async () => {
 on('get', async () => {
   const box = await readFile('probe.txt');
   if (!box) throw new Error('В облаке пока пусто');
-  return `Расшифровано: ${await open(box, password())}`;
+  return `Расшифровано: ${await unseal(box, password())}`;
 });
 on('remind', async () => {
   const at = await remind();
