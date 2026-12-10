@@ -1,0 +1,13 @@
+:root { --ink: #43352b; --paper: #fffaf1; --soft: #f1e5d3; --line: #dcc9ae; --accent: #8a4f3d; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.4 system-ui, sans-serif; }
+main { max-width: 520px; margin: 0 auto; padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 14px; }
+h1 { margin: 0; font-size: 26px; }
+section { display: flex; flex-direction: column; gap: 10px; padding: 14px; border: 2px solid var(--line); border-radius: 16px; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+/* 16px — иначе айфон приближает страницу при вводе. */
+input { min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: var(--soft); color: inherit; font: inherit; font-size: 16px; }
+button { min-height: 48px; border: 0; border-radius: 14px; background: var(--accent); color: var(--paper); font: inherit; font-weight: 700; }
+button:disabled { opacity: .5; }
+#status { margin: 0; min-height: 24px; font-weight: 700; overflow-wrap: anywhere; }
+#status.bad { color: #9c2f2f; }

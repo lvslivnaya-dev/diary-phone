@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Дневник">
+  <meta name="theme-color" content="#8a5a44">
+  <title>Дневник — проба связи</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Проба связи</h1>
+
+    <section>
+      <label>Адрес скрипта
+        <input id="url" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec">
+      </label>
+      <label>Ключ связи
+        <input id="key" type="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </label>
+      <button id="ping" type="button">1. Проверить связь</button>
+    </section>
+
+    <section>
+      <label>Пробный пароль (придумай любой)
+        <input id="password" type="password" autocomplete="off">
+      </label>
+      <label>Пробная строка
+        <input id="text" type="text" maxlength="300" placeholder="любые слова, не настоящие записи">
+      </label>
+      <button id="put" type="button">2. Отправить зашифрованной</button>
+      <button id="get" type="button">3. Забрать и расшифровать</button>
+    </section>
+
+    <section>
+      <button id="remind" type="button">4. Напомнить через 3 минуты</button>
+    </section>
+
+    <p id="status" role="status"></p>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
