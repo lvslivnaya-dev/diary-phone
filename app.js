@@ -32,7 +32,10 @@ function signIn() {
         expires = Date.now() + Number(answer.expires_in) * 1000;
         return resolve();
       },
-      error_callback: (error) => reject(new Error(error.type === 'popup_closed' ? 'Окно входа закрыто' : 'Окно входа не открылось')),
+      error_callback: (error) => reject(new Error({
+        popup_closed: 'Окно входа закрыто',
+        popup_failed_to_open: 'Браузер не дал открыть окно входа. Разреши этой странице всплывающие окна и нажми ещё раз.',
+      }[error.type] || `Окно входа не сработало (${error.type}: ${error.message || 'без подробностей'})`)),
     }).requestAccessToken();
   });
 }
